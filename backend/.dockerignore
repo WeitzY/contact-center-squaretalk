@@ -1,0 +1,60 @@
+# Git
+.git
+.gitignore
+.gitattributes
+
+# CI/CD
+.github
+.gitlab-ci.yml
+
+# IDEs
+.idea
+.vscode
+.phpstorm.meta.php
+_ide_helper.php
+_ide_helper_models.php
+.phpactor.json
+.zed
+.fleet
+.nova
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Dependencies
+/vendor
+/node_modules
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Build artifacts
+/public/build
+/public/hot
+/public/storage
+
+# Storage
+/storage/*.key
+/storage/pail
+
+# Logs
+*.log
+npm-debug.log*
+
+# Testing
+/.phpunit.cache
+.phpunit.result.cache
+/coverage
+
+# Documentation
+*.md
+!README.md
+
+# Misc
+Homestead.json
+Homestead.yaml
+/auth.json
+

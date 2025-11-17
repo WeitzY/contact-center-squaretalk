@@ -1,0 +1,28 @@
+# ==================================================
+# Root Project .gitignore
+# ==================================================
+
+# Environment files (contain sensitive data)
+.env
+.env.*
+!.env.example
+
+# Docker volumes and data
+/mysql_data
+/redis_data
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDEs
+.idea
+.vscode
+!.vscode/extensions.json
+
+# Logs
+*.log
+
+# Temp files
+*.tmp
+*.temp
