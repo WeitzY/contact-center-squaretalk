@@ -39,11 +39,14 @@ RUN if [ "$WITH_XDEBUG" = "true" ]; then \
       pecl install xdebug && docker-php-ext-enable xdebug; \
     fi
 
-# Copy application source and set permissions
-COPY --chown=www-data:www-data . /var/www/html
+# Copy Composer manifests first to leverage layer caching
+COPY --chown=www-data:www-data composer.json composer.lock ./
 
 # Install composer dependencies (including dev)
 RUN composer install --no-interaction --prefer-dist
+
+# Copy application source
+COPY --chown=www-data:www-data . /var/www/html
 
 # Ensure storage and cache directories are writable
 RUN chmod -R 775 storage bootstrap/cache
@@ -57,11 +60,14 @@ CMD ["php-fpm"]
 #############################
 FROM base AS prod
 
-# Copy application source and set permissions
-COPY --chown=www-data:www-data . /var/www/html
+# Copy Composer manifests first to leverage layer caching
+COPY --chown=www-data:www-data composer.json composer.lock ./
 
 # Install production dependencies only
 RUN composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
+
+# Copy application source
+COPY --chown=www-data:www-data . /var/www/html
 
 # Ensure storage and cache directories are writable
 RUN chmod -R 775 storage bootstrap/cache

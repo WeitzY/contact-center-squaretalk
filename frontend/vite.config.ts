@@ -7,7 +7,9 @@ export default defineConfig({
   // @ts-expect-error - Vite plugin type compatibility with Vitest
   plugins: [react()],
   server: {
+    host: true,
     port: 5173,
+    strictPort: true,
     proxy: {
       '/api': {
         target: 'http://localhost:8000',
