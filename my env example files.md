@@ -1,0 +1,102 @@
+### THE ROOT ENV EXAMPLE
+# App
+APP_NAME="Contact_Center_Dashboard"
+APP_ENV=local
+APP_DEBUG=true
+
+# Ports 
+BACKEND_PORT=8000
+FRONTEND_PORT=3000
+FRONTEND_DEV_PORT=5173
+
+# PHP debugging toggle
+WITH_XDEBUG=false
+
+# Database credentials
+DB_DATABASE=contact_center
+DB_USERNAME=laravel
+DB_PASSWORD=password
+DB_ROOT_PASSWORD=root
+DB_PORT=3306
+
+# Redis connection
+REDIS_HOST=redis
+REDIS_PORT=6379
+
+# API endpoint exposed to the frontend containers
+VITE_API_URL=http://localhost:8000/api
+
+# Sanctum
+SANCTUM_STATEFUL_DOMAINS=localhost:3000,localhost:5173
+SESSION_DOMAIN=localhost
+
+### FRONTEND ENV EXAMPLE
+# Vite
+
+VITE_APP_TITLE=Contact_Center_Dashboard
+VITE_API_URL=http://localhost:8000/api
+VITE_ENABLE_MSW_MOCKS=false
+
+### BACKEND ENV EXAMPLE
+# App
+APP_NAME="Contact_Center_Dashboard"
+APP_ENV=local
+APP_KEY=
+APP_DEBUG=true
+APP_TIMEZONE=UTC
+APP_URL=http://localhost:8000
+
+APP_LOCALE=en
+APP_FALLBACK_LOCALE=en
+APP_FAKER_LOCALE=en_US
+
+BCRYPT_ROUNDS=12
+
+# Log
+LOG_CHANNEL=stack
+LOG_STACK=single
+LOG_DEPRECATIONS_CHANNEL=null
+LOG_LEVEL=debug
+
+# Database
+DB_CONNECTION=mysql
+DB_HOST=mysql
+DB_PORT=3306
+DB_DATABASE=contact_center
+DB_USERNAME=laravel
+DB_PASSWORD=password
+
+# Session
+SESSION_DRIVER=file
+SESSION_LIFETIME=120
+SESSION_ENCRYPT=false
+SESSION_PATH=/
+SESSION_DOMAIN=localhost
+
+# Cache
+CACHE_STORE=redis
+CACHE_PREFIX=contact_center_cache
+CACHE_TTL_CONTACTS_INDEX=120
+CACHE_TTL_CONTACTS_SHOW=120
+
+# Connection
+BROADCAST_CONNECTION=log
+FILESYSTEM_DISK=local
+QUEUE_CONNECTION=database
+
+# Redis
+REDIS_CLIENT=phpredis
+REDIS_HOST=redis
+REDIS_PASSWORD=null
+REDIS_PORT=6379
+REDIS_DB=0
+REDIS_CACHE_DB=1
+
+# Sanctum
+SANCTUM_STATEFUL_DOMAINS=localhost:5173,127.0.0.1:5173
+SESSION_DOMAIN=localhost
+
+# CORS
+FRONTEND_URL=http://localhost:5173
+
+VITE_APP_NAME="${APP_NAME}"

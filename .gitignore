@@ -28,6 +28,5 @@ Thumbs.db
 *.temp
 
 #MD Files
+env-to-local-dev.md
 the-assignment.md
-my env files.md
-ENV-SETUP-GUIDE.md
