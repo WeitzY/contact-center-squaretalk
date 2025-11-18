@@ -122,28 +122,81 @@ A full-stack mini contact center dashboard application built with Laravel (Backe
 
    The application will be available at `http://localhost:5173`
 
-### Option 2: Docker Setup
+### Option 2: Docker Setup (Recommended for Interview Demo)
 
-1. **Build and start all containers**
+**Important**: Make sure Docker Desktop is running on Windows!
+
+#### Running Everything (Full Stack)
+
+1. **Create environment file**
+   ```bash
+   cp .env.example .env
+   ```
+
+2. **Build and start all containers**
    ```bash
    docker-compose up -d
    ```
+   This starts: MySQL, Redis, Laravel Backend, Nginx, and React Frontend
 
-2. **The services will be available at:**
+3. **Run migrations and seed data (first time only)**
+   ```bash
+   docker-compose exec backend php artisan migrate --seed
+   ```
+
+4. **The services will be available at:**
    - Frontend: `http://localhost:3000`
    - Backend API: `http://localhost:8000/api`
    - MySQL: `localhost:3306`
    - Redis: `localhost:6379`
 
-3. **To stop all containers**
-   ```bash
-   docker-compose down
-   ```
+#### Running Only Specific Services
 
-4. **To rebuild containers after changes**
-   ```bash
-   docker-compose up -d --build
-   ```
+**Just Redis (for local Laravel/React development):**
+```bash
+docker-compose up -d redis
+```
+
+**Just Database:**
+```bash
+docker-compose up -d mysql
+```
+
+**Just Database + Redis:**
+```bash
+docker-compose up -d mysql redis
+```
+
+Then run Laravel locally: `php artisan serve` and React: `npm run dev`
+
+#### Docker Commands You'll Need
+
+**View running containers:**
+```bash
+docker-compose ps
+```
+
+**View logs (helpful for debugging):**
+```bash
+docker-compose logs backend
+docker-compose logs frontend
+docker-compose logs -f  # Follow all logs
+```
+
+**Stop all containers:**
+```bash
+docker-compose down
+```
+
+**Stop and remove volumes (fresh start):**
+```bash
+docker-compose down -v
+```
+
+**Rebuild containers after code changes:**
+```bash
+docker-compose up -d --build
+```
 
 ## 🔑 Default Credentials
 

@@ -101,14 +101,6 @@ jobs:
         working-directory: ./frontend
         run: npm run test:coverage -- --run
 
-      - name: Upload Coverage Reports
-        uses: codecov/codecov-action@v3
-        with:
-          files: ./frontend/coverage/coverage-final.json
-          flags: frontend
-          name: frontend-coverage
-          fail_ci_if_error: true
-
       - name: Build Application
         working-directory: ./frontend
         run: npm run build

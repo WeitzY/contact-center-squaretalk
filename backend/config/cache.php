@@ -114,4 +114,15 @@ return [
 
     'prefix' => env('CACHE_PREFIX', Str::slug((string) env('APP_NAME', 'laravel')).'-cache-'),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Custom Cache Durations
+    |--------------------------------------------------------------------------
+    */
+
+    'durations' => [
+        'contacts_index' => env('CACHE_TTL_CONTACTS_INDEX', 120),
+        'contacts_show' => env('CACHE_TTL_CONTACTS_SHOW', 120),
+    ],
+
 ];

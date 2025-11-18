@@ -42,11 +42,14 @@ RUN if [ "$WITH_XDEBUG" = "true" ]; then \
 # Copy Composer manifests first to leverage layer caching
 COPY --chown=www-data:www-data composer.json composer.lock ./
 
-# Install composer dependencies (including dev)
-RUN composer install --no-interaction --prefer-dist
+# Install composer dependencies (including dev) without running scripts
+RUN composer install --no-interaction --prefer-dist --no-scripts
 
 # Copy application source
 COPY --chown=www-data:www-data . /var/www/html
+
+# Now run the post-install scripts (including artisan commands)
+RUN composer run-script post-autoload-dump
 
 # Ensure storage and cache directories are writable
 RUN chmod -R 775 storage bootstrap/cache
@@ -63,11 +66,14 @@ FROM base AS prod
 # Copy Composer manifests first to leverage layer caching
 COPY --chown=www-data:www-data composer.json composer.lock ./
 
-# Install production dependencies only
-RUN composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
+# Install production dependencies only without running scripts
+RUN composer install --no-dev --no-interaction --prefer-dist --no-scripts
 
 # Copy application source
 COPY --chown=www-data:www-data . /var/www/html
+
+# Run post-install scripts and optimize
+RUN composer run-script post-autoload-dump && composer dump-autoload --optimize
 
 # Ensure storage and cache directories are writable
 RUN chmod -R 775 storage bootstrap/cache

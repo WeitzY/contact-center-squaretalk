@@ -9,10 +9,12 @@ use App\Http\Resources\ContactResource;
 use App\Models\Contact;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 
 class ContactController extends Controller
 {
+
     /**
      * Display a listing of the resource with pagination.
      */
@@ -34,7 +36,17 @@ class ContactController extends Controller
                 });
             }
 
-            $contacts = $query->orderBy('created_at', 'desc')->paginate($perPage, ['*'], 'page', $page);
+            // Simple caching: unique key per page/search combo
+            $cacheKey = "contacts:list:p{$page}:pp{$perPage}:s" . md5($search);
+            
+            try {
+                $contacts = Cache::remember($cacheKey, 120, function () use ($query, $perPage, $page) {
+                    return $query->orderBy('created_at', 'desc')->paginate($perPage, ['*'], 'page', $page);
+                });
+            } catch (\Throwable $cacheException) {
+                Log::warning('Cache unavailable for contacts index: ' . $cacheException->getMessage());
+                $contacts = $query->orderBy('created_at', 'desc')->paginate($perPage, ['*'], 'page', $page);
+            }
 
             return ContactResource::collection($contacts)->response();
         } catch (\Exception $e) {
@@ -55,6 +67,12 @@ class ContactController extends Controller
         try {
             $contact = Contact::create($request->validated());
 
+            try {
+                Cache::flush();
+            } catch (\Throwable $cacheException) {
+                Log::warning('Cache flush skipped for contact store: ' . $cacheException->getMessage());
+            }
+
             return response()->json([
                 'message' => 'Contact created successfully',
                 'data' => new ContactResource($contact)
@@ -74,7 +92,19 @@ class ContactController extends Controller
     public function show(string $id): JsonResponse
     {
         try {
-            $contact = Contact::with('interactions')->findOrFail($id);
+            $cacheKey = "contacts:show:{$id}";
+            
+            try {
+                $contact = Cache::remember($cacheKey, 120, function () use ($id) {
+                    return Contact::with('interactions')->findOrFail($id);
+                });
+            } catch (\Throwable $cacheException) {
+                if ($cacheException instanceof \Illuminate\Database\Eloquent\ModelNotFoundException) {
+                    throw $cacheException;
+                }
+                Log::warning('Cache unavailable for contact show: ' . $cacheException->getMessage());
+                $contact = Contact::with('interactions')->findOrFail($id);
+            }
             
             return (new ContactResource($contact))->response();
         } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
@@ -98,6 +128,12 @@ class ContactController extends Controller
         try {
             $contact = Contact::findOrFail($id);
             $contact->update($request->validated());
+
+            try {
+                Cache::flush();
+            } catch (\Throwable $cacheException) {
+                Log::warning('Cache flush skipped for contact update: ' . $cacheException->getMessage());
+            }
 
             return response()->json([
                 'message' => 'Contact updated successfully',
@@ -124,6 +160,12 @@ class ContactController extends Controller
         try {
             $contact = Contact::findOrFail($id);
             $contact->delete();
+
+            try {
+                Cache::flush();
+            } catch (\Throwable $cacheException) {
+                Log::warning('Cache flush skipped for contact destroy: ' . $cacheException->getMessage());
+            }
 
             return response()->json([
                 'message' => 'Contact deleted successfully'

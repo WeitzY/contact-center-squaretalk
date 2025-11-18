@@ -26,3 +26,8 @@ Thumbs.db
 # Temp files
 *.tmp
 *.temp
+
+#MD Files
+the-assignment.md
+my env files.md
+ENV-SETUP-GUIDE.md

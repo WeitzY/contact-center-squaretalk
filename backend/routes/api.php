@@ -15,13 +15,12 @@ Route::middleware('auth:sanctum')->group(function () {
         return $request->user();
     });
     
-    
+    // Logout route
     Route::post('/logout', [AuthController::class, 'logout']);
     
     // Contact routes
     Route::apiResource('contacts', ContactController::class);
     
-    // User management routes
-    Route::get('/users', [UserController::class, 'index']);
+    // User management route
     Route::get('/users/{id}', [UserController::class, 'show']);
 });
