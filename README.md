@@ -1,16 +1,15 @@
 # Contact Center Dashboard
 
 A mini contact center dashboard built for a technical assessment.
-This project is fully containerized with Docker for easy setup.
+This project is fully containerized with Docker for easy setup. All requested requirements have been completed, including the bonus features.
 
-### 🚀 Tech Stack
+### Tech Stack:
 - **Backend**: Laravel, PHP 8.2, MySQL, Redis
 - **Frontend**: React, Redux, TypeScript, Vite, Tailwind CSS
 - **DevOps**: Docker, Nginx, GitHub Actions
 
-### ▶️ How to Run (Docker)
-1.  Copy `.env.example` to `.env` in the project root.
-    - No changes are needed in this new `.env` file to run the project.
+### How to Run with Docker:
+1.  Copy `.env.example` to `.env` in the project root (no changes are needed in this new `.env` file to run the project).
 2.  Run `docker-compose up -d --build`.
 3.  **First time only:** Run `docker-compose exec backend php artisan key:generate`.
 4.  Run `docker-compose exec backend php artisan migrate --seed`.
@@ -18,7 +17,7 @@ This project is fully containerized with Docker for easy setup.
 - **Frontend**: `http://localhost:3000`
 - **API**: `http://localhost:8000/api`
 
-### 🔑 Test Credentials
+### Test Credentials
 - **Email**: `admin@example.com`
 - **Password**: `password`
 
