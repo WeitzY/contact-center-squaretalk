@@ -16,7 +16,7 @@ class UserSeeder extends Seeder
             [
                 'name' => 'Admin User',
                 'email' => 'admin@example.com',
-                'password' => 'password', // Remove Hash::make - the User model casts it automatically
+                'password' => 'password',
             ],
             [
                 'name' => 'John Manager',
@@ -41,7 +41,7 @@ class UserSeeder extends Seeder
         ];
 
         foreach ($users as $user) {
-            User::create($user);
+            User::firstOrCreate(['email' => $user['email']], $user);
         }
     }
 }

@@ -10,9 +10,10 @@ This project is fully containerized with Docker for easy setup. All requested re
 
 ### How to Run with Docker:
 1.  Copy `.env.example` to `.env` in the project root (no changes are needed in this new `.env` file to run the project).
-2.  Run `docker-compose up -d --build`.
-3.  **First time only:** Run `docker-compose exec backend php artisan key:generate`.
-4.  Run `docker-compose exec backend php artisan migrate --seed`.
+2.  Copy `backend/.env.example` to `backend/.env` and `frontend/.env.example` to `frontend/.env`.
+3.  Run `docker-compose up -d --build`.
+4.  **First time only:** Run `docker-compose exec backend php artisan key:generate`.
+5.  Run `docker-compose exec backend php artisan migrate --seed`.
 
 - **Frontend**: `http://localhost:3000`
 - **API**: `http://localhost:8000/api`
