@@ -3,6 +3,8 @@
 A mini contact center dashboard built for a technical assessment.
 This project is fully containerized with Docker for easy setup. All requested requirements have been completed, including the bonus features.
 
+[Watch Demo](https://streamable.com/jj02r1)
+
 ### Tech Stack:
 - **Backend**: Laravel, PHP 8.2, MySQL, Redis
 - **Frontend**: React, Redux, TypeScript, Vite, Tailwind CSS
